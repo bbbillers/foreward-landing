@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Foreward — Get the crew on the green.</title>
+<meta name="description" content="A scheduling app for casual golf. Post a tee time, your network fills the spots. Coming 2026." />
+<meta name="theme-color" content="#14171a" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Foreward — Get the crew on the green." />
+<meta property="og:description" content="A scheduling app for casual golf. Post a tee time, your network fills the spots. Coming 2026." />
+<meta property="og:image" content="/og-image.png" />
+<meta property="og:url" content="https://forewardapp.com" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --ink: #14171a;
+    --ink-mute: #6b7178;
+    --ink-2: #4a4f55;
+    --paper: #fafaf7;
+    --surface: #ffffff;
+    --line: #e6e6e0;
+    --accent: #c4f439;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    background: var(--paper); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .page { max-width: 1280px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .lockup { display: inline-flex; align-items: center; white-space: nowrap; }
+  .lockup .wm { font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+  .lockup .glyph { display: block; overflow: visible; }
+
+  /* NAV */
+  nav.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 64px; border-bottom: 1px solid var(--line);
+  }
+  nav.top a {
+    text-decoration: none; color: var(--ink); font-weight: 600;
+    font-size: 14px; letter-spacing: -0.015em;
+  }
+  nav .right { display: flex; gap: 28px; align-items: center; }
+
+  /* HERO */
+  .hero { position: relative; padding: 96px 64px 80px; overflow: hidden; }
+  .hero .arcs { position: absolute; right: -120px; top: -40px; opacity: .85; pointer-events: none; }
+  .hero h1 {
+    margin: 0;
+    font-size: 128px; font-weight: 600;
+    letter-spacing: -0.045em; line-height: 0.92;
+    text-wrap: balance;
+  }
+  .hero .lead {
+    margin: 32px 0 0; font-size: 22px; line-height: 1.4;
+    color: var(--ink-2); max-width: 520px; font-weight: 400;
+  }
+  .hero .chip {
+    background: var(--ink); color: var(--paper);
+    padding: 14px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 40px;
+  }
+  .hero .chip .dot { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
+  .hero .col { position: relative; max-width: 720px; }
+
+  /* SECTION */
+  section { padding: 120px 64px; }
+  section.bordered { border-top: 1px solid var(--line); }
+  section.surface { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  section.dark { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+
+  h2.display {
+    margin: 0; font-size: 64px; font-weight: 600;
+    letter-spacing: -0.04em; line-height: 1;
+  }
+  h2.display em { font-style: normal; color: var(--ink-mute); }
+
+  /* PROBLEM */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .grid-2 p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink); max-width: 520px; }
+  .problem-list { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+  .problem-list .item {
+    display: grid; grid-template-columns: 36px 1fr; gap: 18px; align-items: baseline;
+  }
+  .problem-list .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--ink-mute); letter-spacing: 0.08em;
+  }
+  .problem-list h4 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .problem-list p.small { margin: 4px 0 0; font-size: 15px; color: var(--ink-mute); line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;
+  }
+  .step {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 32px; min-height: 280px;
+  }
+  .step .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.18em; color: var(--accent);
+    background: var(--ink); padding: 4px 8px; border-radius: 4px;
+  }
+  .step h3 { margin: 24px 0 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+  .step p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-mute); }
+
+  /* FEATURES + PHONE */
+  .feat-grid { display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: center; position: relative; }
+  .arcfield { position: absolute; inset: 0; opacity: .12; pointer-events: none; }
+  .feat-list { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 720px; }
+  .feat h4 {
+    margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em;
+    display: inline-flex; align-items: baseline; gap: 10px;
+  }
+  .feat h4 .bullet { width: 5px; height: 5px; border-radius: 99px; background: var(--accent); display: inline-block; }
+  .feat p { margin: 6px 0 0; font-size: 14px; color: rgba(250,250,247,.65); line-height: 1.55; }
+  section.dark .eyebrow { color: rgba(250,250,247,.5); }
+  section.dark h2.display em { color: rgba(250,250,247,.5); }
+
+  /* PHONE MOCKUP */
+  .phone {
+    width: 320px; height: 660px; background: #0a0a0a;
+    border-radius: 44px; padding: 10px;
+    box-shadow: 0 30px 60px rgba(20,23,26,.18), 0 8px 20px rgba(20,23,26,.12);
+    margin: 0 auto;
+  }
+  .phone .screen {
+    width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+    background: var(--paper); display: flex; flex-direction: column;
+  }
+  .phone .statusbar {
+    background: var(--ink); padding: 44px 22px 14px; color: var(--paper);
+  }
+  .phone .sb-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 500; margin-bottom: 14px;
+  }
+  .phone .header-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  }
+  .phone .header-h3 {
+    margin: 4px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;
+  }
+  .phone .body { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .phone .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .phone .players { display: flex; flex-direction: column; gap: 10px; }
+  .phone .player {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  }
+  .phone .player .left { display: inline-flex; align-items: center; gap: 10px; }
+  .phone .avatar {
+    width: 28px; height: 28px; border-radius: 99px; background: var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--ink);
+  }
+  .phone .player .name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .phone .player .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--ink-mute); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .phone .cta {
+    margin-top: auto;
+    width: 100%; background: var(--accent); color: var(--ink); border: none;
+    padding: 12px; border-radius: 99px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* COMING SOON */
+  .end-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: end; }
+  h2.huge {
+    margin: 0; font-size: 88px; font-weight: 600;
+    letter-spacing: -0.045em; line-height: 0.92;
+  }
+  .end-lead { margin: 24px 0 32px; font-size: 17px; color: var(--ink-mute); max-width: 480px; line-height: 1.5; }
+  form.notify {
+    display: inline-flex; gap: 0; align-items: stretch;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 99px; padding: 4px; max-width: 440px;
+  }
+  form.notify input {
+    flex: 1; border: none; outline: none; padding: 12px 18px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 15px;
+    background: transparent; color: var(--ink); min-width: 220px;
+  }
+  form.notify button {
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 0 22px; border-radius: 99px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px;
+    cursor: pointer; letter-spacing: -0.01em;
+    transition: background 120ms;
+  }
+  form.notify button:hover { background: #000; }
+  .form-thanks {
+    margin: 16px 0 0; font-size: 14px; color: var(--ink-mute);
+    display: none;
+  }
+  form.notify.sent { display: none; }
+  form.notify.sent + .form-thanks { display: block; }
+  .end-meta {
+    display: flex; flex-direction: column; gap: 18px; padding-bottom: 12px;
+  }
+  .end-meta p {
+    margin: 0; font-size: 13px; color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em;
+  }
+  .end-meta a { color: var(--ink-mute); text-decoration: none; }
+  .end-meta a:hover { color: var(--ink); }
+  .footer-bar {
+    margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--ink-mute); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* Responsive — collapse to a single column under 880px */
+  @media (max-width: 880px) {
+    nav.top { padding: 20px 24px; }
+    nav .right { gap: 16px; }
+    .hero { padding: 56px 24px 48px; }
+    .hero h1 { font-size: 64px; }
+    .hero .lead { font-size: 17px; }
+    .hero .arcs { display: none; }
+    section { padding: 64px 24px; }
+    .grid-2, .steps, .feat-grid, .end-grid, .feat-list { grid-template-columns: 1fr; gap: 32px; }
+    h2.display { font-size: 40px; }
+    h2.huge { font-size: 56px; }
+    .feat-grid { gap: 48px; }
+    .footer-bar { flex-direction: column; gap: 10px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="top">
+    <span class="lockup">
+      <svg class="glyph" width="32" height="16" viewBox="0 0 120 60">
+        <circle cx="6" cy="50" r="3" fill="#14171a"/>
+        <path d="M 6 50 C 28 -2 78 0 110 28" stroke="#14171a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <circle cx="110" cy="28" r="7.5" fill="#c4f439" stroke="#14171a" stroke-width="2"/>
+      </svg>
+      <span class="wm" style="font-size:20px; margin-left:7px;">foreward</span>
+    </span>
+    <div class="right">
+      <span class="eyebrow" style="font-size:11px;">Coming 2026</span>
+      <a href="#notify">Notify me ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="arcs">
+      <svg width="720" height="460" viewBox="0 0 720 460" style="overflow:visible">
+        <g stroke="#14171a" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M 60 420 C 240 40 520 30 780 160" opacity=".12"/>
+          <path d="M 60 460 C 240 80 520 70 780 200" opacity=".18"/>
+          <path d="M 60 380 C 240 0 520 -10 780 120" opacity=".22"/>
+        </g>
+        <path d="M 60 400 C 240 20 520 10 780 140" stroke="#14171a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <circle cx="760" cy="152" r="22" fill="#c4f439" stroke="#14171a" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="col">
+      <h1>Get the crew<br/>on the green.</h1>
+      <p class="lead">Foreward is a scheduling app for casual golf. Post a tee time, your network fills the spots. No more juggling three group chats.</p>
+      <span class="chip">Joining the 2026 season<span class="dot"></span></span>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="bordered">
+    <div class="grid-2">
+      <div>
+        <span class="eyebrow" style="display:block; margin-bottom:20px;">The problem</span>
+        <h2 class="display">
+          Scheduling golf<br/>
+          shouldn't take<br/>
+          <em>three group chats.</em>
+        </h2>
+      </div>
+      <div style="padding-top:12px;">
+        <p>Tee times are limited. Saturdays disappear by Wednesday. Meanwhile you're texting four people in three threads, waiting on responses, and watching the 7:42 slot go to someone else.</p>
+        <div class="problem-list">
+          <div class="item">
+            <span class="num">01</span>
+            <div>
+              <h4>Foursomes max out at four.</h4>
+              <p class="small">But your roster of "would golf with" is twenty.</p>
+            </div>
+          </div>
+          <div class="item">
+            <span class="num">02</span>
+            <div>
+              <h4>Group chats fragment.</h4>
+              <p class="small">Work crew, college friends, the friend from the back nine. Three threads, same question.</p>
+            </div>
+          </div>
+          <div class="item">
+            <span class="num">03</span>
+            <div>
+              <h4>Slow replies cost tee times.</h4>
+              <p class="small">By the time everyone confirms, weekend slots are gone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="surface">
+    <div style="margin-bottom:64px;">
+      <span class="eyebrow" style="display:block; margin-bottom:20px;">How it works</span>
+      <h2 class="display">Three steps. One round.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="label">STEP 01</span>
+        <h3>Build your network.</h3>
+        <p>Add the regulars, the work crew, the friend-of-a-friend you met on the back nine. Everyone you'd play with, in one place.</p>
+      </div>
+      <div class="step">
+        <span class="label">STEP 02</span>
+        <h3>Post a round.</h3>
+        <p>Booked tee time or just gauging interest. Course, date, time, open spots. Takes about ten seconds.</p>
+      </div>
+      <div class="step">
+        <span class="label">STEP 03</span>
+        <h3>Spots fill in.</h3>
+        <p>Your network gets notified. They claim spots. You confirm. Done, without opening a single group chat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES + PHONE -->
+  <section class="dark">
+    <svg class="arcfield" viewBox="0 0 1280 600" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#fafaf7" fill="none" stroke-linecap="round">
+        <path d="M -50 400 C 200 0 700 -20 1400 300" stroke-width="1.5"/>
+        <path d="M -50 440 C 200 40 700 20 1400 340" stroke-width="1.5"/>
+        <path d="M -50 480 C 200 80 700 60 1400 380" stroke-width="2.5"/>
+        <path d="M -50 520 C 200 120 700 100 1400 420" stroke-width="1.5"/>
+        <path d="M -50 560 C 200 160 700 140 1400 460" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <div class="feat-grid">
+      <div>
+        <span class="eyebrow" style="display:block; margin-bottom:20px;">What's in the app</span>
+        <h2 class="display">
+          Built for fourballs<br/>
+          who never agree<br/>
+          on a Saturday.
+        </h2>
+        <div class="feat-list">
+          <div class="feat"><h4><span class="bullet"></span>Open rounds feed</h4><p>See every round your network has posted. Claim a spot in one tap.</p></div>
+          <div class="feat"><h4><span class="bullet"></span>Network, not contacts</h4><p>Curate the people you actually want to play with. No "import all 325 contacts."</p></div>
+          <div class="feat"><h4><span class="bullet"></span>In-round chat</h4><p>Iron out the details with whoever's in the foursome. Not a new messaging app, just enough.</p></div>
+          <div class="feat"><h4><span class="bullet"></span>Booked or gauging</h4><p>Already locked the tee time, or just floating the idea? Both are first-class.</p></div>
+          <div class="feat"><h4><span class="bullet"></span>No private rounds</h4><p>If you only want three specific people, you have their numbers. Use those.</p></div>
+          <div class="feat"><h4><span class="bullet"></span>Round details up front</h4><p>Walking or cart, fee splits, course notes, anything worth knowing before you claim a spot.</p></div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div>
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar">
+              <div class="sb-row">
+                <span>9:41</span>
+                <span class="lockup">
+                  <svg width="22" height="11" viewBox="0 0 120 60" style="overflow:visible">
+                    <circle cx="6" cy="50" r="3" fill="#fafaf7"/>
+                    <path d="M 6 50 C 28 -2 78 0 110 28" stroke="#fafaf7" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <circle cx="110" cy="28" r="7.5" fill="#c4f439" stroke="#fafaf7" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span style="width:24px;"></span>
+              </div>
+              <div>
+                <span class="header-meta">Sat · May 23 · 7:42 AM</span>
+                <h3 class="header-h3">Bethpage Black</h3>
+              </div>
+            </div>
+            <div class="body">
+              <span class="section-label">Foursome · 4 of 4</span>
+              <div class="players">
+                <div class="player">
+                  <span class="left"><span class="avatar" style="background:#c4f439;">Y</span><span class="name">You</span></span>
+                  <span class="tag">host</span>
+                </div>
+                <div class="player">
+                  <span class="left"><span class="avatar">ML</span><span class="name">Marcus L.</span></span>
+                  <span class="tag">in</span>
+                </div>
+                <div class="player">
+                  <span class="left"><span class="avatar">PD</span><span class="name">Priya D.</span></span>
+                  <span class="tag">in</span>
+                </div>
+                <div class="player">
+                  <span class="left"><span class="avatar">DS</span><span class="name">Dev S.</span></span>
+                  <span class="tag">in</span>
+                </div>
+              </div>
+              <button class="cta">Message foursome</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section id="notify" style="padding-bottom:80px;">
+    <div class="end-grid">
+      <div>
+        <span class="eyebrow" style="display:block; margin-bottom:20px;">Coming 2026</span>
+        <h2 class="huge">See you<br/>on the tee.</h2>
+        <p class="end-lead">Foreward is launching for the 2026 season. Drop a note if you want to be there for the first round.</p>
+        <form class="notify" id="notify-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="email" name="email" required placeholder="you@yourdomain.com" />
+          <button type="submit">Notify me →</button>
+        </form>
+        <p class="form-thanks">Thanks. You're on the list.</p>
+      </div>
+      <div class="end-meta">
+        <span class="lockup">
+          <svg class="glyph" width="51" height="26" viewBox="0 0 120 60">
+            <circle cx="6" cy="50" r="3" fill="#14171a"/>
+            <path d="M 6 50 C 28 -2 78 0 110 28" stroke="#14171a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="28" r="7.5" fill="#c4f439" stroke="#14171a" stroke-width="2"/>
+          </svg>
+          <span class="wm" style="font-size:32px; margin-left:10px;">foreward</span>
+        </span>
+        <p>
+          <a href="mailto:info@forewardapp.com">info@forewardapp.com</a><br/>
+          forewardapp.com
+        </p>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Foreward</span>
+      <span>Coming · 2026 season</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Optional progressive enhancement: hijack the form so it submits via fetch
+  // and shows the thank-you state without a page reload. If you wire up a real
+  // backend (Formspree, ConvertKit, your own endpoint), set the action above
+  // and this will handle the rest. If you remove this block, the form
+  // submits normally.
+  (function () {
+    var form = document.getElementById('notify-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      // If action is still the placeholder, just show the thank-you and stop.
+      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+        e.preventDefault();
+        form.classList.add('sent');
+        return;
+      }
+      e.preventDefault();
+      var data = new FormData(form);
+      fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function () { form.classList.add('sent'); })
+        .catch(function () { form.submit(); });
+    });
+  })();
+</script>
+
+</body>
+</html>
